@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { ChevronDown, Hammer, Hash, Menu, MessageSquare, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +28,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const { isAdmin } = useAuth();
 
   useEffect(() => {
@@ -38,11 +39,12 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-3 backdrop-blur-xl bg-background/70 border-b border-border/50" : "py-5"
+      className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled ? "py-3" : "py-5"
       }`}
     >
-      <div className="container flex items-center justify-between">
+      <div className="container">
+      <div className={`flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 backdrop-blur-xl transition-all duration-500 md:px-6 ${scrolled ? "border-primary/25 bg-background/95 shadow-elegant" : "border-border/70 bg-background/80"}`}>
         <a
           href="/"
           className="logo-mark group relative inline-flex items-center"
@@ -56,19 +58,20 @@ const Navbar = () => {
           <span className="logo-text-overlay" aria-hidden="true" />
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav aria-label="Ana menü" className="hidden md:flex items-center gap-1 rounded-xl bg-secondary/40 p-1">
           {links.map((l) => (
-            <a
+            <NavLink
               key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-gradient-primary after:transition-all hover:after:w-full"
+              to={l.href}
+              end={l.href === "/"}
+              className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "bg-primary/15 text-primary-glow" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}
             >
               {l.label}
-            </a>
+            </NavLink>
           ))}
 
           <DropdownMenu open={toolsOpen} onOpenChange={setToolsOpen}>
-            <DropdownMenuTrigger className="group flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors outline-none">
+            <DropdownMenuTrigger className="group flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring outline-none">
               Araçlar
               <ChevronDown className="h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
             </DropdownMenuTrigger>
@@ -108,13 +111,13 @@ const Navbar = () => {
           </Button>
         </div>
 
-        <button className="md:hidden text-foreground" onClick={() => setOpen(!open)} aria-label="Menüyü aç/kapat">
+        <button className="md:hidden rounded-xl border border-border bg-secondary/60 p-2 text-foreground" onClick={() => setOpen(!open)} aria-label="Menüyü aç/kapat" aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X /> : <Menu />}
         </button>
       </div>
 
       {open && (
-        <nav className="md:hidden mt-4 mx-6 p-6 glass-card rounded-2xl flex flex-col gap-4 animate-fade-in">
+        <nav id="mobile-navigation" aria-label="Mobil menü" className="md:hidden mt-3 p-5 bg-background/95 backdrop-blur-xl border border-border rounded-2xl flex flex-col gap-4 animate-fade-in">
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-foreground font-medium">
               {l.label}
@@ -122,14 +125,14 @@ const Navbar = () => {
           ))}
 
           <button
-            onClick={() => setToolsOpen((v) => !v)}
+            onClick={() => setMobileToolsOpen((v) => !v)}
             className="flex items-center justify-between text-foreground font-medium"
-            aria-expanded={toolsOpen}
+            aria-expanded={mobileToolsOpen}
           >
             Araçlar
-            <ChevronDown className={`h-4 w-4 transition-transform ${toolsOpen ? "rotate-180" : ""}`} />
+            <ChevronDown className={`h-4 w-4 transition-transform ${mobileToolsOpen ? "rotate-180" : ""}`} />
           </button>
-          {toolsOpen && (
+          {mobileToolsOpen && (
             <div className="pl-3 border-l-2 border-border/60 flex flex-col gap-3 animate-fade-in">
               {tools.map((t) => (
                 <a
@@ -146,10 +149,11 @@ const Navbar = () => {
           )}
 
           <Button variant="hero" size="sm" asChild>
-            <a href="#products">Mağazaya Git</a>
+            <a href="/products">Mağazaya Git</a>
           </Button>
         </nav>
       )}
+      </div>
     </header>
   );
 };

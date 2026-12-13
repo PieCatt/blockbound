@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Instagram, Twitter, Youtube } from "lucide-react";
+import { Github, Instagram, Twitter, Youtube } from "lucide-react";
 
 const socials = [
   { name: "Instagram", icon: Instagram, handle: "@blockbound", href: "#", color: "from-pink-500 to-purple-500" },
@@ -25,15 +25,14 @@ const Social = () => {
             <a
               key={s.name}
               href={s.href}
-              className="group border-t border-border py-6 flex items-center gap-4 transition-colors hover:border-primary motion-safe:animate-fade-in-up"
+              className="group glass-card glow-border rounded-2xl p-6 flex flex-col items-start gap-4 transition-all duration-500 hover:-translate-y-2 hover:shadow-elegant animate-fade-in-up"
               style={{ animationDelay: `${i * 80}ms` }}
             >
               <div
-                className="h-10 w-10 shrink-0 rounded-lg bg-secondary flex items-center justify-center text-primary-glow"
+                className={`h-12 w-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform duration-500`}
               >
-                <s.icon className="h-5 w-5" />
+                <s.icon className="h-5 w-5 text-white" />
               </div>
-              <ArrowUpRight className="h-4 w-4 ml-auto shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               <div>
                 <div className="font-bold text-lg">{s.name}</div>
                 <div className="text-sm text-muted-foreground">{s.handle}</div>

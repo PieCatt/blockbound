@@ -9,11 +9,11 @@ const stats = [
 
 const About = () => {
   return (
-    <section id="about" className="relative py-16 md:py-24">
+    <section id="about" className="relative py-12 md:py-16">
       <div className="container">
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
           <div className="animate-fade-in-up">
-            <h2 className="text-3xl md:text-5xl font-black mb-6">
+            <h2 className="text-3xl md:text-4xl font-black mb-6">
               <span className="gradient-text">Hayal et</span>, biz inşa edelim
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
@@ -24,15 +24,17 @@ const About = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8">
+          <div className="grid grid-cols-2 gap-4">
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className="border-t border-border py-7 motion-safe:animate-fade-in-up"
+                className="glass-card glow-border rounded-2xl p-6 animate-fade-in-up hover:-translate-y-1 transition-transform duration-500"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
-                <s.icon className="h-5 w-5 text-primary-glow mb-4" />
-                <div className="text-3xl md:text-4xl font-black mb-2">{s.value}</div>
+                <div className="h-12 w-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow mb-4">
+                  <s.icon className="h-5 w-5 text-primary-foreground" />
+                </div>
+                <div className="text-3xl font-black gradient-text mb-1">{s.value}</div>
                 <div className="text-sm text-muted-foreground">{s.label}</div>
               </div>
             ))}

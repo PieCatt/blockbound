@@ -6,8 +6,6 @@ import FreeProducts from "@/components/FreeProducts";
 import Blog from "@/components/Blog";
 import Social from "@/components/Social";
 import Testimonials from "@/components/Testimonials";
-import Services from "@/components/Services";
-import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
 import LiveChat from "@/components/LiveChat";
 import CartSheet from "@/components/CartSheet";
@@ -29,18 +27,16 @@ const Index = () => {
 
   return (
     <CartProvider>
-      <div className="home-page min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         <Navbar />
         <main>
           <Hero />
           <About />
-          <Services />
           <Products />
           <FreeProducts />
           <Blog />
           <Testimonials />
           <Social />
-          <CtaBanner />
         </main>
         <Footer />
         <LiveChat />
