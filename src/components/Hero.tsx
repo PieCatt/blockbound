@@ -10,7 +10,7 @@ const Hero = () => (
     <div className="container relative z-10 pt-32 pb-10 md:pt-40 md:pb-12">
       <div className="max-w-3xl motion-safe:animate-fade-in-up">
         <div className="flex items-center gap-3 mb-7 text-xs font-semibold uppercase tracking-widest text-primary-glow">
-          <span className="h-px w-8 bg-primary-glow" /> Minecraft sunucuları için
+          <span className="h-px w-8 bg-primary-glow" />
         </div>
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] mb-6">Blockbound<br /><span className="text-primary-glow">Studios</span></h1>
         <p className="text-xl md:text-2xl font-semibold mb-4">Sunucunu kur. Kendi dünyanı inşa et.</p>
