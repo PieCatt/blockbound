@@ -223,3 +223,57 @@
     text-shadow: 0 0 30px hsl(210 100% 60% / 0.6);
   }
 }
+
+/* The storefront layout is scoped so tools and administration retain their theme. */
+.home-page {
+  --background: 228 16% 6%;
+  --card: 228 15% 10%;
+  --secondary: 228 12% 13%;
+  --border: 228 10% 22%;
+  --muted-foreground: 220 12% 73%;
+  letter-spacing: 0;
+}
+.home-page h1, .home-page h2, .home-page h3, .home-page h4 {
+  letter-spacing: 0;
+}
+.home-hero {
+  min-height: min(760px, calc(100svh - 64px));
+  display: flex;
+  align-items: center;
+}
+.home-hero-shade {
+  background: linear-gradient(90deg, hsl(var(--background) / .95) 0%, hsl(var(--background) / .8) 40%, hsl(var(--background) / .22) 100%), linear-gradient(0deg, hsl(var(--background)), transparent 40%);
+}
+.home-page main > section:not(#home):not(#about):not(#services) {
+  padding-block: 5rem;
+}
+.home-page main > section#free,
+.home-page main > section#testimonials {
+  background: hsl(var(--card) / .45);
+  border-block: 1px solid hsl(var(--border) / .6);
+}
+.home-page main .glass-card {
+  border-radius: 8px;
+  background: hsl(var(--card) / .85);
+  box-shadow: none;
+}
+.home-page main .glass-card:hover {
+  border-color: hsl(var(--primary) / .6);
+}
+.home-page main .glass-card h3 {
+  line-height: 1.4;
+}
+.home-page main > section > .container > div:first-child {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 639px) {
+  .home-page main h2 { font-size: 2rem; line-height: 1.2; }
+  .home-page main > section:not(#home):not(#about):not(#services) { padding-block: 3.5rem; }
+  .home-hero-shade { background: linear-gradient(90deg, hsl(var(--background) / .92), hsl(var(--background) / .6)), linear-gradient(0deg, hsl(var(--background)), transparent 60%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page *, .home-page *::before, .home-page *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

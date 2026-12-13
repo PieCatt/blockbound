@@ -29,7 +29,7 @@ const Index = () => {
 
   return (
     <CartProvider>
-      <div className="min-h-screen bg-background">
+      <div className="home-page min-h-screen bg-background">
         <Navbar />
         <main>
           <Hero />
